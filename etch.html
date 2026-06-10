@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+        display: flex;        
+        flex-direction: column;
+        justify-content: center;  
+        align-items: center;      
+        min-height: 100vh;    
+        gap: 20px;
+    }
+    #container {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        max-width: 960px;
+    }
+    button {
+        border: none;
+        background-color: green;   
+        padding: 10px 15px;
+        color: white;
+    }
+  </style>
+</head>
+<body>
+    <button>Reset grid</button>
+    <div id="container"></div>
+
+    <script>
+        // Your JavaScript goes here!
+        const container = document.querySelector("#container");
+
+        function createGrid(tiles) {
+            for (let i = 0; i < tiles; i++) {
+                for (let j = 0; j < tiles; j++) {
+                    const box = document.createElement("div");
+                    box.classList.add("box");
+                    box.setAttribute("style", "box-sizing: border-box; width: 60px; height: 60px; border: 2px solid black;");
+                    box.style.width = (960 / tiles) + "px";
+                    box.style.height = (960 / tiles) + "px";
+                    container.appendChild(box);
+                    box.addEventListener('mouseenter', () => {
+                        box.style.backgroundColor = "red";
+                    })
+                }
+            }
+        }
+
+        createGrid(16);
+        const btn = document.querySelector("button");
+        btn.addEventListener('click', () => {
+            tiles = 0;
+            do {
+                tiles = Number(prompt("Number of squares per side?", 0));
+            } while (tiles > 100 || tiles <= 0);
+            container.innerHTML = "";
+            createGrid(tiles);
+        })
+
+    </script>
+
+</body>
+</html>
